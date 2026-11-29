@@ -369,6 +369,10 @@ body.bin {
   white-space: nowrap;
 }
 
+.author-dev {
+  color: #e8c84a;
+}
+
 /* ---------- editor ---------- */
 
 .editor-form {

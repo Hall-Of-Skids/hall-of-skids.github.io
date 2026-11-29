@@ -10,14 +10,54 @@
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
   ];
 
+  var SEEDED_PASTES = {
+    wndrab29: {
+      title: "WonderAbove",
+      author: "Rober (dev)",
+      content: "WonderAbove",
+      created: Date.UTC(2026, 10, 29, 12, 0, 0),
+      views: 0
+    }
+  };
+
   function loadDb() {
+    var stored = {};
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return {};
-      var parsed = JSON.parse(raw);
-      return parsed && typeof parsed === "object" ? parsed : {};
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") stored = parsed;
+      }
     } catch (err) {
-      return {};
+      stored = {};
+    }
+    var db = {};
+    var key;
+    for (key in SEEDED_PASTES) {
+      if (Object.prototype.hasOwnProperty.call(SEEDED_PASTES, key)) {
+        db[key] = SEEDED_PASTES[key];
+      }
+    }
+    for (key in stored) {
+      if (Object.prototype.hasOwnProperty.call(stored, key)) {
+        db[key] = stored[key];
+      }
+    }
+    return db;
+  }
+
+  function renderAuthor(el, author) {
+    var text = author || "Anonymous";
+    var parts = text.split("(dev)");
+    el.textContent = "";
+    for (var i = 0; i < parts.length; i++) {
+      if (i > 0) {
+        var badge = document.createElement("span");
+        badge.className = "author-dev";
+        badge.textContent = "(dev)";
+        el.appendChild(badge);
+      }
+      if (parts[i]) el.appendChild(document.createTextNode(parts[i]));
     }
   }
 
@@ -159,7 +199,7 @@
           var authorTd = document.createElement("td");
           authorTd.colSpan = 2;
           authorTd.className = "text-center";
-          authorTd.textContent = p.author;
+          renderAuthor(authorTd, p.author);
 
           var addedTd = document.createElement("td");
           addedTd.className = "text-center r-hide";
@@ -292,7 +332,7 @@
 
     document.getElementById("paste-title").textContent = paste.title;
     document.getElementById("paste-created").textContent = fmtDoxbin(paste.created || Date.now());
-    document.getElementById("paste-created-by").textContent = paste.author || "Anonymous";
+    renderAuthor(document.getElementById("paste-created-by"), paste.author);
     document.getElementById("paste-content").textContent = paste.content;
 
     var rawLink = document.getElementById("raw-link");
