@@ -73,7 +73,7 @@
 
       ctx.beginPath();
       ctx.arc(px, py, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      ctx.fillStyle = "rgba(255,228,220," + alpha.toFixed(3) + ")";
       ctx.fill();
     }
 
