@@ -96,7 +96,7 @@
     function emptyRow(message, linkText, linkHref) {
       var tr = document.createElement("tr");
       var td = document.createElement("td");
-      td.colSpan = 7;
+      td.colSpan = 6;
       td.className = "text-center empty-cell";
       td.appendChild(document.createTextNode(message + " "));
       if (linkText) {
@@ -156,11 +156,6 @@
           a.textContent = p.title;
           titleTd.appendChild(a);
 
-          var commentsTd = document.createElement("td");
-          commentsTd.className = "text-center";
-          commentsTd.style.width = "105px";
-          commentsTd.textContent = "-";
-
           var authorTd = document.createElement("td");
           authorTd.colSpan = 2;
           authorTd.className = "text-center";
@@ -172,7 +167,6 @@
           addedTd.textContent = fmtDoxbin(p.created);
 
           tr.appendChild(titleTd);
-          tr.appendChild(commentsTd);
           tr.appendChild(authorTd);
           tr.appendChild(addedTd);
           tbody.appendChild(tr);
