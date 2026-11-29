@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Doxbin paste.">
-  <title>Doxbin</title>
+  <title>HOS</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23060606'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='bold'>D</text></svg>">
   <link rel="stylesheet" href="css/vendor/cyborg.min.css">
   <link rel="stylesheet" href="css/doxbin.css">
@@ -13,16 +13,17 @@
 
 <body class="bin" data-page="paste">
 
+<canvas id="stars" aria-hidden="true"></canvas>
+
 <div class="wrapper" id="paste-view" hidden>
   <div class="table">
     <div class="sidebar">
-      <a class="sidebar-logo" href="index.html"><img src="assets/bsd.png" alt="Doxbin"></a>
+      <a class="sidebar-logo" href="index.html"><img src="assets/bsd.webp" alt="Doxbin"></a>
 
       <div class="options paste-properties">
         <p><b>Title:</b> <span class="val" id="paste-title"></span></p>
         <p><b>Created:</b> <span class="val" id="paste-created"></span></p>
         <p><b>Created by:</b> <span class="val" id="paste-created-by"></span></p>
-        <p><b>Views:</b> <span class="val" id="paste-views"></span></p>
       </div>
 
       <div class="options" id="btns">
@@ -53,6 +54,7 @@
   <a href="index.html">Back to pastes</a>
 </div>
 
+<script src="js/stars.js"></script>
 <script src="js/app.js"></script>
 <script src="js/music.js"></script>
 </body>

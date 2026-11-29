@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Create a new paste on Doxbin. All pastes must follow our TOS.">
-  <title>Doxbin - Create new paste</title>
+  <title>HOS - Create new paste</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23060606'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='bold'>D</text></svg>">
   <link rel="stylesheet" href="css/vendor/cyborg.min.css">
   <link rel="stylesheet" href="css/doxbin.css">
@@ -13,9 +13,11 @@
 
 <body class="bin" data-page="new">
 
+<canvas id="stars" aria-hidden="true"></canvas>
+
 <form action="#" id="paste-form" method="POST" class="editor-form" novalidate>
   <div class="sidebar" style="text-align: center; padding-top: 0;">
-    <a class="sidebar-logo" href="index.html"><img src="assets/bsd.png" alt="Doxbin"></a>
+    <a class="sidebar-logo" href="index.html"><img src="assets/bsd.webp" alt="Doxbin"></a>
 
     <div class="options">
       <p style="color: red; margin: 0 0 8px;" id="paste-error"></p>
@@ -40,6 +42,7 @@
   </div>
 </form>
 
+<script src="js/stars.js"></script>
 <script src="js/app.js"></script>
 <script src="js/music.js"></script>
 </body>

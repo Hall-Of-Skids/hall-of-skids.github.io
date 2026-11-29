@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Doxbin is a document sharing and publishing website for text-based information such as dox, code-snippets and other stuff.">
-  <title>Doxbin</title>
+  <title>HOS</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23060606'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='bold'>D</text></svg>">
   <link rel="stylesheet" href="css/vendor/cyborg.min.css">
   <link rel="stylesheet" href="css/doxbin.css">
@@ -13,10 +13,12 @@
 
 <body data-page="index">
 
+<canvas id="stars" aria-hidden="true"></canvas>
+
 <div class="col-md-12">
   <div class="col-md-12" style="float: none;">
     <div align="center">
-<img class="home-logo" src="assets/bsd.png" alt="Doxbin">
+<img class="home-logo" src="assets/bsd.webp" alt="Doxbin">
       <div id="error-msg" style="color: red; padding: 0px 0px 10px 0px; text-align: center; margin: 0;"></div>
       <div class="home-search">
         <label for="search-query" style="font-size: 15px; margin: 0;">Search for a paste</label><br>
@@ -44,7 +46,6 @@
         <tr>
           <th colspan="3">Title</th>
           <th class="text-center" style="width: 105px;">Comments</th>
-          <th class="text-center">Views</th>
           <th colspan="2" class="text-center">Created by</th>
           <th class="text-center r-hide" style="width: 120px;">Added</th>
         </tr>
@@ -67,6 +68,7 @@
   <br><br>
 </div>
 
+<script src="js/stars.js"></script>
 <script src="js/app.js"></script>
 <script src="js/music.js"></script>
 </body>

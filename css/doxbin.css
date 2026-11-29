@@ -3,11 +3,19 @@
 html {
   position: relative;
   min-height: 100%;
+  background-color: #060606;
 }
 
 body {
   padding-top: 12px;
-  background-color: #060606;
+  background-color: transparent;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 body.bin {
@@ -286,7 +294,7 @@ body.bin {
   height: calc(100vh - 50px);
   margin: 0;
   padding: 15px;
-  background: #060606;
+  background: transparent;
   color: #ccc;
   border: 0;
   border-radius: 0;
@@ -448,7 +456,8 @@ body.raw-mode .show-container pre {
 
 @media print {
   .navbar,
-  .sidebar {
+  .sidebar,
+  #stars {
     display: none;
   }
 

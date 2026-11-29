@@ -59,10 +59,6 @@
     return MONTHS[d.getMonth()] + " " + day + suffix + ", " + d.getFullYear();
   }
 
-  function fmtViews(n) {
-    return Number(n || 0).toLocaleString("en-US");
-  }
-
   function getParam(name) {
     return new URLSearchParams(window.location.search).get(name);
   }
@@ -165,10 +161,6 @@
           commentsTd.style.width = "105px";
           commentsTd.textContent = "-";
 
-          var viewsTd = document.createElement("td");
-          viewsTd.className = "text-center";
-          viewsTd.textContent = fmtViews(p.views);
-
           var authorTd = document.createElement("td");
           authorTd.colSpan = 2;
           authorTd.className = "text-center";
@@ -181,7 +173,6 @@
 
           tr.appendChild(titleTd);
           tr.appendChild(commentsTd);
-          tr.appendChild(viewsTd);
           tr.appendChild(authorTd);
           tr.appendChild(addedTd);
           tbody.appendChild(tr);
@@ -297,21 +288,17 @@
     if (!paste) {
       var missing = document.getElementById("missing");
       if (missing) missing.hidden = false;
-      document.title = "Doxbin - Paste not found";
+      document.title = "HOS - Paste not found";
       return;
     }
 
-    paste.views = (paste.views || 0) + 1;
-    saveDb(db);
-
     if (raw) document.body.classList.add("raw-mode");
 
-    document.title = "Doxbin - " + paste.title;
+    document.title = "HOS - " + paste.title;
 
     document.getElementById("paste-title").textContent = paste.title;
     document.getElementById("paste-created").textContent = fmtDoxbin(paste.created || Date.now());
     document.getElementById("paste-created-by").textContent = paste.author || "Anonymous";
-    document.getElementById("paste-views").textContent = fmtViews(paste.views);
     document.getElementById("paste-content").textContent = paste.content;
 
     var rawLink = document.getElementById("raw-link");
