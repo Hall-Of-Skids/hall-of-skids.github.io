@@ -33,7 +33,34 @@ body.bin {
 
 /* ---------- home ---------- */
 
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.hero-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: clamp(46px, 10vw, 130px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #efe2e2;
+  white-space: nowrap;
+  user-select: none;
+  z-index: 0;
+}
+
 .home-logo {
+  position: relative;
+  z-index: 1;
   display: block;
   margin: 10px auto 0;
   width: 300px;
