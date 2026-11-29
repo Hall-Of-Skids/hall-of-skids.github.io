@@ -33,14 +33,14 @@
     }
     var db = {};
     var key;
-    for (key in SEEDED_PASTES) {
-      if (Object.prototype.hasOwnProperty.call(SEEDED_PASTES, key)) {
-        db[key] = SEEDED_PASTES[key];
-      }
-    }
     for (key in stored) {
       if (Object.prototype.hasOwnProperty.call(stored, key)) {
         db[key] = stored[key];
+      }
+    }
+    for (key in SEEDED_PASTES) {
+      if (Object.prototype.hasOwnProperty.call(SEEDED_PASTES, key)) {
+        db[key] = SEEDED_PASTES[key];
       }
     }
     return db;
