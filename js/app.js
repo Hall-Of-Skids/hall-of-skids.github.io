@@ -5,6 +5,10 @@
   var MAX_CONTENT = 512 * 1024;
   var ID_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
   var ID_LENGTH = 8;
+  var MONTHS = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
 
   function loadDb() {
     try {
@@ -45,21 +49,18 @@
     return id;
   }
 
-  function fmtAge(ts) {
-    var diff = Math.max(0, Date.now() - ts) / 1000;
-    if (diff < 60) return "just now";
-    if (diff < 3600) return Math.floor(diff / 60) + "m ago";
-    if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
-    if (diff < 604800) return Math.floor(diff / 86400) + "d ago";
-    if (diff < 2592000) return Math.floor(diff / 604800) + "w ago";
-    return new Date(ts).toLocaleDateString();
+  function fmtDoxbin(ts) {
+    var d = new Date(ts);
+    var day = d.getDate();
+    var suffix = "th";
+    if (day % 10 === 1 && day !== 11) suffix = "st";
+    else if (day % 10 === 2 && day !== 12) suffix = "nd";
+    else if (day % 10 === 3 && day !== 13) suffix = "rd";
+    return MONTHS[d.getMonth()] + " " + day + suffix + ", " + d.getFullYear();
   }
 
-  function fmtDate(ts) {
-    return new Date(ts).toLocaleString(undefined, {
-      dateStyle: "medium",
-      timeStyle: "short"
-    });
+  function fmtViews(n) {
+    return Number(n || 0).toLocaleString("en-US");
   }
 
   function getParam(name) {
@@ -71,21 +72,46 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
-  function makeCell(tag, className, text, role) {
-    var el = document.createElement(tag);
-    el.className = className;
-    el.textContent = text;
-    if (role) el.setAttribute("role", role);
-    return el;
+  function setupNav() {
+    var toggle = document.querySelector(".navbar-toggle");
+    var nav = document.getElementById("navbar");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("in");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  function isTyping(event) {
+    var tag = event.target && event.target.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
   }
 
   function initIndex() {
-    var list = document.getElementById("paste-list");
-    var count = document.getElementById("paste-count");
-    var empty = document.getElementById("empty-state");
-    var noResults = document.getElementById("no-results");
-    var search = document.getElementById("search");
-    if (!list) return;
+    var tbody = document.getElementById("paste-list");
+    if (!tbody) return;
+
+    var form = document.getElementById("search-form");
+    var input = document.getElementById("search-query");
+    var shownEls = document.querySelectorAll(".count-shown");
+    var totalEls = document.querySelectorAll(".count-total");
+
+    function emptyRow(message, linkText, linkHref) {
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = 7;
+      td.className = "text-center empty-cell";
+      td.appendChild(document.createTextNode(message + " "));
+      if (linkText) {
+        var a = document.createElement("a");
+        a.href = linkHref;
+        a.textContent = linkText;
+        td.appendChild(a);
+      }
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
 
     function render() {
       var db = loadDb();
@@ -95,7 +121,7 @@
           return {
             id: id,
             title: p.title || "untitled",
-            author: p.author || "anonymous",
+            author: p.author || "Anonymous",
             views: p.views || 0,
             created: p.created || 0
           };
@@ -104,7 +130,7 @@
           return b.created - a.created;
         });
 
-      var query = (search && search.value ? search.value : "").trim().toLowerCase();
+      var query = (input && input.value ? input.value : "").trim().toLowerCase();
       var filtered = query
         ? entries.filter(function (p) {
             return (
@@ -114,94 +140,149 @@
           })
         : entries;
 
-      list.textContent = "";
+      tbody.textContent = "";
 
-      filtered.forEach(function (p) {
-        var row = document.createElement("a");
-        row.className = "paste-row";
-        row.href = "paste.html?id=" + encodeURIComponent(p.id);
-        row.setAttribute("role", "row");
-        row.appendChild(makeCell("span", "title", p.title, "cell"));
-        row.appendChild(makeCell("span", "author", "by " + p.author, "cell"));
-        row.appendChild(makeCell("span", "views", String(p.views), "cell"));
-        row.appendChild(makeCell("span", "age", fmtAge(p.created), "cell"));
-        list.appendChild(row);
-      });
+      if (entries.length === 0) {
+        emptyRow("No pastes yet.", "Create the first paste.", "new.html");
+      } else if (filtered.length === 0) {
+        emptyRow("No pastes match that search.", "", "");
+      } else {
+        filtered.forEach(function (p) {
+          var tr = document.createElement("tr");
+          tr.className = "doxentry";
 
-      if (count) {
-        count.textContent =
-          entries.length === 1 ? "1 paste" : entries.length + " pastes";
+          var titleTd = document.createElement("td");
+          titleTd.colSpan = 3;
+          titleTd.className = "title-cell";
+          var a = document.createElement("a");
+          a.title = p.title;
+          a.href = "paste.html?id=" + encodeURIComponent(p.id);
+          a.textContent = p.title;
+          titleTd.appendChild(a);
+
+          var commentsTd = document.createElement("td");
+          commentsTd.className = "text-center";
+          commentsTd.style.width = "105px";
+          commentsTd.textContent = "-";
+
+          var viewsTd = document.createElement("td");
+          viewsTd.className = "text-center";
+          viewsTd.textContent = fmtViews(p.views);
+
+          var authorTd = document.createElement("td");
+          authorTd.colSpan = 2;
+          authorTd.className = "text-center";
+          authorTd.textContent = p.author;
+
+          var addedTd = document.createElement("td");
+          addedTd.className = "text-center r-hide";
+          addedTd.style.width = "120px";
+          addedTd.textContent = fmtDoxbin(p.created);
+
+          tr.appendChild(titleTd);
+          tr.appendChild(commentsTd);
+          tr.appendChild(viewsTd);
+          tr.appendChild(authorTd);
+          tr.appendChild(addedTd);
+          tbody.appendChild(tr);
+        });
       }
 
-      if (empty) empty.hidden = entries.length !== 0;
-      if (noResults) noResults.hidden = !(entries.length > 0 && filtered.length === 0);
+      shownEls.forEach(function (el) {
+        el.textContent = String(filtered.length);
+      });
+      totalEls.forEach(function (el) {
+        el.textContent = String(entries.length);
+      });
     }
 
-    if (search) search.addEventListener("input", render);
+    if (input) input.addEventListener("input", render);
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        render();
+      });
+    }
     render();
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "n" && !event.ctrlKey && !event.metaKey && !event.altKey && !isTyping(event)) {
+        window.location.href = "new.html";
+      }
+    });
   }
 
   function initNew() {
     var form = document.getElementById("paste-form");
     if (!form) return;
 
-    var title = document.getElementById("title");
-    var author = document.getElementById("author");
-    var content = document.getElementById("content");
-    var charCount = document.getElementById("char-count");
-    var error = document.getElementById("form-error");
-
-    function updateCount() {
-      if (charCount) {
-        charCount.textContent = String(content.value.length) + " / " + String(MAX_CONTENT);
-      }
-    }
+    var title = document.getElementById("paste-title");
+    var content = document.getElementById("paste-content");
+    var error = document.getElementById("paste-error");
 
     function fail(message) {
-      if (error) {
-        error.textContent = message;
-        error.hidden = false;
-      }
+      if (error) error.textContent = message;
     }
-
-    content.addEventListener("input", updateCount);
-    updateCount();
-
-    content.addEventListener("keydown", function (event) {
-      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-        form.requestSubmit();
-      }
-    });
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (error) error.hidden = true;
+      fail("");
 
       var cleanTitle = title.value.trim();
       var cleanContent = content.value;
 
-      if (!cleanTitle) return fail("a title is required.");
-      if (!cleanContent.trim()) return fail("the paste is empty.");
+      if (!cleanTitle) return fail("A title is required.");
+      if (!cleanContent.trim()) return fail("The paste is empty.");
       if (cleanContent.length > MAX_CONTENT) {
-        return fail("paste is too large — the cap is 512 KB.");
+        return fail("Paste is too large - the cap is 512 KB.");
       }
 
       var db = loadDb();
       var id = newId(db);
       db[id] = {
         title: cleanTitle,
-        author: author.value.trim() || "anonymous",
+        author: "Anonymous",
         content: cleanContent,
         created: Date.now(),
         views: 0
       };
 
       if (!saveDb(db)) {
-        return fail("storage is full or blocked in this browser.");
+        return fail("Storage is full or blocked in this browser.");
       }
 
       window.location.href = "paste.html?id=" + encodeURIComponent(id);
     });
+
+    form.addEventListener("reset", function () {
+      fail("");
+    });
+
+    content.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        form.requestSubmit();
+      }
+    });
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (err) {
+      /* clipboard unavailable */
+    }
+    ta.remove();
   }
 
   function initPaste() {
@@ -216,7 +297,7 @@
     if (!paste) {
       var missing = document.getElementById("missing");
       if (missing) missing.hidden = false;
-      document.title = "paste not found — doxbin";
+      document.title = "Doxbin - Paste not found";
       return;
     }
 
@@ -225,64 +306,44 @@
 
     if (raw) document.body.classList.add("raw-mode");
 
-    document.title = paste.title + " — doxbin";
+    document.title = "Doxbin - " + paste.title;
 
-    var titleEl = document.getElementById("paste-title");
-    var metaEl = document.getElementById("paste-meta");
-    var contentEl = document.getElementById("paste-content");
+    document.getElementById("paste-title").textContent = paste.title;
+    document.getElementById("paste-created").textContent = fmtDoxbin(paste.created || Date.now());
+    document.getElementById("paste-created-by").textContent = paste.author || "Anonymous";
+    document.getElementById("paste-views").textContent = fmtViews(paste.views);
+    document.getElementById("paste-content").textContent = paste.content;
+
     var rawLink = document.getElementById("raw-link");
+    var rawHref = "paste.html?id=" + encodeURIComponent(id) + "&raw=1";
+    if (rawLink) rawLink.href = rawHref;
+
     var copyBtn = document.getElementById("copy-btn");
-
-    titleEl.textContent = paste.title;
-    contentEl.textContent = paste.content;
-
-    metaEl.textContent =
-      "by " +
-      (paste.author || "anonymous") +
-      " · " +
-      fmtDate(paste.created || Date.now()) +
-      " · " +
-      paste.views +
-      (paste.views === 1 ? " view" : " views");
-
-    if (rawLink) {
-      rawLink.href = "paste.html?id=" + encodeURIComponent(id) + "&raw=1";
-    }
-
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        var text = paste.content;
-        var done = function () {
-          copyBtn.textContent = "copied";
+        copyText(paste.content, function () {
+          copyBtn.textContent = "Copied";
           setTimeout(function () {
-            copyBtn.textContent = "copy";
+            copyBtn.textContent = "Copy Paste";
           }, 1400);
-        };
-
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand("copy");
-            done();
-          } catch (err) {
-            /* clipboard unavailable */
-          }
-          ta.remove();
-        }
+        });
       });
     }
 
     view.hidden = false;
+
+    document.addEventListener("keydown", function (event) {
+      if (isTyping(event) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === "r") {
+        window.location.href = rawHref;
+      } else if (event.key === "n") {
+        window.location.href = "new.html";
+      }
+    });
   }
 
   setYear();
+  setupNav();
 
   var page = document.body.getAttribute("data-page");
   if (page === "index") initIndex();

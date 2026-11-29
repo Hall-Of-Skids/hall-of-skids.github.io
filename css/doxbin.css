@@ -1,0 +1,535 @@
+/* doxbin custom skin — sits on top of Bootswatch Cyborg 3.4.1 */
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  padding-top: 50px;
+  background-color: #060606;
+}
+
+body.bin {
+  overflow-x: hidden;
+}
+
+/* ---------- navbar ---------- */
+
+.navbar-default {
+  border-bottom: 1px solid #282828;
+  box-shadow: none;
+}
+
+.navbar-default .navbar-brand {
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: #888;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus,
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: #fff;
+  background-color: transparent;
+}
+
+.navbar-default .navbar-toggle {
+  border-color: #282828;
+}
+
+.navbar-default .navbar-toggle .icon-bar {
+  background-color: #888;
+}
+
+/* ---------- home ---------- */
+
+.ascii-logo {
+  font: 2px/1px monospace;
+  background-color: #060606;
+  overflow: hidden;
+  border: none;
+  color: #fff;
+  margin: 0 auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+.home-search label {
+  font-size: 15px;
+  margin: 0;
+}
+
+.home-search input[type="text"] {
+  margin: 6px 0;
+  padding: 4px 6px;
+  border: 1px solid #282828;
+  border-radius: 3px;
+  background: #fff;
+  color: #333;
+}
+
+.home-search input[type="submit"] {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: #424242;
+  color: #fff;
+  cursor: pointer;
+}
+
+.home-search input[type="submit"]:hover {
+  background: #4e4e4e;
+}
+
+.center {
+  text-align: center;
+}
+
+.paste-table-wrap {
+  float: none;
+  margin: auto;
+  padding: 0;
+}
+
+.paste-table-wrap .table {
+  margin-top: 0;
+  background: transparent;
+}
+
+.paste-table-wrap .table > thead > tr > th {
+  border-bottom: 2px solid #282828;
+  font-weight: 600;
+  color: #bbb;
+}
+
+.paste-table-wrap .table > tbody > tr > td {
+  vertical-align: middle;
+  border-top: 1px solid #101010;
+}
+
+.paste-table-wrap .table a:not(.btn) {
+  color: #2a9fd6;
+  text-decoration: none;
+}
+
+.paste-table-wrap .table a:not(.btn):hover {
+  color: #4db8e8;
+  text-decoration: underline;
+}
+
+.doxentry td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doxentry .title-cell {
+  max-width: 0;
+}
+
+.empty-cell {
+  color: #666;
+  padding: 22px 0;
+}
+
+.empty-cell a {
+  color: #2a9fd6;
+}
+
+/* ---------- layout: sidebar pages ---------- */
+
+.wrapper {
+  min-height: calc(100vh - 50px);
+}
+
+.wrapper .table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.sidebar {
+  display: table-cell;
+  width: 320px;
+  vertical-align: top;
+  padding: 15px;
+  background: #0b0b0b;
+  border-right: 1px solid #1d1d1d;
+}
+
+.show-container {
+  display: table-cell;
+  vertical-align: top;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.sidebar-logo {
+  display: block;
+  text-decoration: none;
+}
+
+.sidebar-logo pre {
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 auto 15px;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.options {
+  background: #0f0f0f;
+  border: 1px solid #262626;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.options h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.options p {
+  color: #888;
+}
+
+.options a {
+  color: #2a9fd6;
+}
+
+.options input[type="text"],
+.options textarea {
+  width: 100%;
+  padding: 7px 8px;
+  background: #fff;
+  border: 1px solid #282828;
+  border-radius: 3px;
+  color: #333;
+}
+
+.options ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.options ul li {
+  flex: 1;
+}
+
+.options ul li input[type="submit"],
+.options ul li input[type="reset"] {
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.options ul li input[type="submit"],
+.options ul li input[type="reset"] {
+  background: #232323;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.options ul li input[type="submit"]:hover,
+.options ul li input[type="reset"]:hover {
+  background: #2e2e2e;
+}
+
+.options .btn {
+  display: block;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #232323;
+}
+
+.options .btn:hover {
+  background: #2e2e2e;
+  color: #fff;
+}
+
+.options .btn.green {
+  background: #00bc8c;
+}
+
+.options .btn.green:hover {
+  background: #00dba3;
+}
+
+.options .btn.raw {
+  background: #2a9fd6;
+}
+
+.options .btn.raw:hover {
+  background: #4db8e8;
+}
+
+.paste-properties p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #b7b7b7;
+}
+
+.paste-properties p b {
+  color: #fff;
+}
+
+.paste-properties p span.pull-right,
+.paste-properties p span.val {
+  float: right;
+  color: #fff;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- editor ---------- */
+
+.editor-form {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+}
+
+.editor-container {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 50px);
+  margin: 0;
+  padding: 15px;
+  background: #060606;
+  color: #ccc;
+  border: 0;
+  border-radius: 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  tab-size: 4;
+}
+
+.editor::placeholder {
+  color: #4a4a4a;
+}
+
+/* ---------- paste view ---------- */
+
+.show-container pre {
+  color: #fff;
+  margin: 0;
+  padding-top: 15px;
+  padding-bottom: 40px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: transparent;
+  border: 0;
+}
+
+.paste-missing {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.paste-missing h1 {
+  margin-bottom: 6px;
+}
+
+/* ---------- raw mode ---------- */
+
+body.raw-mode {
+  padding-top: 0;
+}
+
+body.raw-mode .navbar,
+body.raw-mode .sidebar,
+body.raw-mode .sidebar-toggle,
+body.raw-mode .show-meta {
+  display: none;
+}
+
+body.raw-mode .wrapper .table {
+  display: block;
+}
+
+body.raw-mode .show-container {
+  display: block;
+  padding: 0;
+}
+
+body.raw-mode .show-container pre {
+  min-height: 100vh;
+  padding: 10px;
+  font-size: 13px;
+}
+
+/* ---------- rules / tos ---------- */
+
+.tos-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.tos-page h1,
+.tos-page h2 {
+  color: #fff;
+}
+
+.tos-page h2 {
+  font-size: 18px;
+  margin-top: 28px;
+}
+
+.tos-page p,
+.tos-page li {
+  color: #999;
+  font-size: 14px;
+}
+
+.tos-page a {
+  color: #2a9fd6;
+}
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.notfound h1 {
+  color: #fff;
+  font-size: 42px;
+  margin: 0 0 6px;
+}
+
+.notfound p {
+  color: #888;
+}
+
+.notfound a {
+  color: #2a9fd6;
+}
+
+/* ---------- misc ---------- */
+
+.text-center {
+  text-align: center;
+}
+
+.r-hide {
+  display: table-cell;
+}
+
+@media (max-width: 767px) {
+  .r-hide {
+    display: none !important;
+  }
+
+  .sidebar {
+    display: block;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #1d1d1d;
+  }
+
+  .show-container {
+    display: block;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .editor-form,
+  .editor-container {
+    display: block;
+  }
+
+  .editor {
+    height: 70vh;
+  }
+
+  .wrapper .table {
+    display: block;
+  }
+}
+
+@media print {
+  .navbar,
+  .sidebar {
+    display: none;
+  }
+
+  body {
+    padding-top: 0;
+    background: #fff;
+  }
+
+  .show-container pre {
+    color: #000;
+  }
+}
+
+
+/* ---------- pagination (doxbin style: anchors, not lists) ---------- */
+
+.pagination a {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 2px;
+  background: #424242;
+  color: #fff;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  background: #4e4e4e;
+  color: #fff;
+  text-decoration: none;
+}
+
+.pagination a.active {
+  background: #2a9fd6;
+  color: #fff;
+}
+
+.pagination a.disabled {
+  background: #1a1a1a;
+  color: #555;
+  pointer-events: none;
+}
