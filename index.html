@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="doxbin — a pastebin. Paste it, share the link.">
+  <title>doxbin — pastes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230b0b0c'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ff2e43' font-family='monospace' font-weight='bold'>d</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">doxbin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">pastes</a>
+        <a href="new.html">new paste</a>
+        <a href="rules.html">rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div class="toolbar">
+      <h1>pastes</h1>
+      <div class="toolbar-actions">
+        <input id="search" class="input input-search" type="search" placeholder="search pastes…" aria-label="Search pastes" autocomplete="off">
+        <a class="btn" href="new.html">+ new paste</a>
+      </div>
+    </div>
+
+    <p id="paste-count" class="count">0 pastes</p>
+
+    <div class="paste-table" role="table" aria-label="Pastes">
+      <div class="paste-head" role="row">
+        <span role="columnheader">title</span>
+        <span role="columnheader">posted by</span>
+        <span role="columnheader">views</span>
+        <span role="columnheader">age</span>
+      </div>
+      <div id="paste-list"></div>
+    </div>
+
+    <div id="empty-state" class="empty" hidden>
+      <p class="empty-title">no pastes yet.</p>
+      <p class="muted">the shelf is empty. put something on it.</p>
+      <a class="btn" href="new.html">create the first paste</a>
+    </div>
+
+    <div id="no-results" class="empty" hidden>
+      <p class="empty-title">nothing matches.</p>
+      <p class="muted">different words, maybe.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> doxbin</span>
+      <nav aria-label="Footer">
+        <a href="new.html">new paste</a>
+        <a href="rules.html">rules</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
