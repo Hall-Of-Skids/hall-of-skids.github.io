@@ -645,3 +645,97 @@ a:focus {
   color: #554444;
   pointer-events: none;
 }
+
+/* ---------- images button + modal ---------- */
+
+#images-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  padding: 12px 22px;
+  border: 1px solid #d00000;
+  border-radius: 4px;
+  background: #a80f0f;
+  color: #fff;
+  font-family: "Roboto Mono", monospace, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(208, 0, 0, 0.55);
+  animation: images-pulse 1.8s ease-in-out infinite;
+}
+
+#images-btn:hover,
+#images-btn:focus-visible {
+  background: #d00000;
+  border-color: #ff2a2a;
+  box-shadow: 0 0 30px rgba(255, 42, 42, 0.85);
+  outline: none;
+}
+
+@keyframes images-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(208, 0, 0, 0.45); }
+  50%      { box-shadow: 0 0 26px rgba(208, 0, 0, 0.85); }
+}
+
+#images-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#images-modal[hidden] {
+  display: none;
+}
+
+.images-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 0, 0, 0.85);
+  backdrop-filter: blur(3px);
+}
+
+.images-frame {
+  position: relative;
+  z-index: 1;
+  max-width: 92vw;
+  max-height: 92vh;
+  padding: 8px;
+  background: #160a0a;
+  border: 1px solid #3a1a1a;
+  border-radius: 5px;
+  box-shadow: 0 0 50px rgba(208, 0, 0, 0.4);
+}
+
+.images-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 16px);
+  width: auto;
+  height: auto;
+}
+
+#images-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d00000;
+  border-radius: 50%;
+  background: #a80f0f;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#images-close:hover {
+  background: #d00000;
+}
